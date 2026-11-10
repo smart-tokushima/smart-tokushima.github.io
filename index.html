@@ -1,9 +1,6 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html>
 <head>
-<title>一般社団法人スマートトクシマ | Smart Tokushima</title>
-<meta name="description" content="スマートトクシマは、地域の人・技術・アイデアをつなぎ、シビックテックや地域DXを社会実装へつなぐ団体です。">
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
@@ -622,7 +619,7 @@ button{font-family:inherit}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;referenceDate&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;2026-11-06&quot;,&quot;2026-10-31&quot;,&quot;2026-10-01&quot;],&quot;default&quot;:&quot;2026-11-06&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showVerifyFlags&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;startPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;events&quot;,&quot;activities&quot;,&quot;projects&quot;,&quot;members&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;referenceDate&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;2026-11-06&quot;,&quot;2026-10-31&quot;,&quot;2026-10-01&quot;],&quot;default&quot;:&quot;2026-11-06&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;showVerifyFlags&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;startPage&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;events&quot;,&quot;activities&quot;,&quot;projects&quot;,&quot;members&quot;],&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
 const NOTE = 'https://note.com/codefortokushima';
 const FOUND = '2026-09-10';
 const C = {
@@ -634,112 +631,18 @@ const THEMES = { 'UDC':'blue', '防災':'cyan', '被災者支援':'purple', 'シ
 const YEARC = { 2024:'blue', 2025:'cyan', 2026:'purple' };
 
 // CMS-shaped records (event / project). Unknown fields are null → shown as 要確認.
-const EVENTS = [
-  { id:'udc24-ideathon', image:'assets/photos/udc24-ideathon.webp', year:2024, date:'2024-08-07', time:'（水）', title:'UDC2024徳島 アイデアソン', themes:['UDC'], summary:'UDC2024徳島拠点のアイデアソン。', venue:'徳島大学 常三島キャンパス', projects:['udc-tokushima','bousai-packan'] },
-  { id:'udc24-day2', image:'assets/photos/udc24-day2.jpg', pageUrl:'https://connpass.com/event/330570/', year:2024, date:'2024-10-12', time:'（日）10:00〜17:00', title:'UDC2024徳島 Day2', themes:['UDC'], summary:'UDC2024徳島拠点のDay2。定員：会場参加20名。', venue:'神山まるごと高専（徳島県名西郡神山町神領大埜地343）', projects:['udc-tokushima'] },
-  { id:'udc24-day3', image:'assets/photos/udc24-day3.webp', reportUrl:'https://note.com/codefortokushima/n/nb88a35a56cc8', year:2024, date:'2024-11-24', title:'UDC2024徳島 Day3 ハッカソン', themes:['UDC','防災'], summary:'UDC2024徳島拠点のハッカソン（Day3）。防災アプリなどのプロトタイプを開発。', venue:'徳島大学工学部キャンパス', projects:['bousai-packan','udc-tokushima'] },
-  { id:'noto', image:'assets/photos/noto2.jpeg', reportUrl:'https://note.com/codefortokushima/n/n1e5182c81953', year:2025, date:'2025-03-01', title:'能登半島被災地視察', themes:['防災','被災者支援'], summary:'能登半島の被災地を視察。', venue:'能登半島', projects:['disaster-dx'] },
-  { id:'ctf', image:'assets/photos/ctf2025.jpeg', year:2025, date:null, title:'CIVIC TECH FORUM 関連の活動・発信', themes:['シビックテック'], summary:'CIVIC TECH FORUMに関連した活動と発信。', venue:null, projects:[] },
-  { id:'osm', image:'assets/photos/osm.webp', reportUrl:'https://note.com/codefortokushima/n/n6958b5222fb7', year:2025, date:null, title:'OpenStreetMap勉強会', themes:['地図・OSM'], summary:'OpenStreetMapの勉強会。', venue:'徳島大学 常三島キャンパス', projects:[] },
-  { id:'udc25-kickoff', image:'assets/photos/udc25-kickoff.webp', reportUrl:'https://note.com/codefortokushima/n/n7010dc6fde6b', year:2025, date:'2025-10-18', time:'（土）15:00〜17:00', title:'UDC2025徳島 キックオフ', themes:['UDC'], summary:'正式オープン前の「とくしまDX推進HUB toku-Noix（とくのわ）」を先行して使う試行イベントとして開催。県庁、大学生、企業、市民、シビックテッカーが参加し、3つのアイデアの“たね”が生まれました。協力：徳島県 企画総務部 情報政策課。', venue:'とくのわ（DX HUB / toku-Noix）徳島駅クレメントプラザ5階', projects:['udc-tokushima'] },
-  { id:'dx-vol1', image:'assets/photos/dx-vol1.webp', year:2025, date:'2025-05-23', title:'被災者支援DXセミナー vol.1『ぼうさいパッカーン』アプリ開発における地域防災の視点', themes:['被災者支援','防災'], summary:'徳島大学で開催。災害関連死を事前に見える化するアプリ『ぼうさいパッカーン』の開発報告を起点に、データ活用、人流分析、「支援が届くとはどういうことか」をめぐるクロストーク。70人を超える参加者が集まりました。', venue:'徳島大学', projects:['disaster-dx','bousai-packan'], reportUrl:'https://note.com/codefortokushima/n/n53e58c227658' },
-  { id:'dx-vol2', image:'assets/photos/dx-vol2.webp', year:2025, date:'2025-08-18', title:'被災者支援DXセミナー vol.2 那賀町ICTシステム「みまもるくん」から学ぶ、多職種連携と防災活用の可能性', themes:['被災者支援','防災'], summary:'医療・福祉の情報を一元化し、多職種が同じ画面を見ながら支援を検討できる那賀町の「みまもるくん」。現場の工夫から育った仕組みの強みと、入力負担や持続性といった課題を共有しました。', venue:'徳島大学 常三島キャンパス', projects:['disaster-dx'], reportUrl:'https://note.com/codefortokushima/n/n4ff44b226c0a' },
-  { id:'dx-vol3', image:'assets/photos/bosai.webp', year:2025, date:'2025-10-08', title:'被災者支援DXセミナー vol.3 赤十字の実践から学ぶ｜災害関連死を減らすために', themes:['被災者支援','防災'], summary:'トイレ・キッチン・ベッドを軸に避難生活を改善する「TKB48」と、世界の救援技術を紹介。「防災を文化として根づかせる」視点が共有されました。', venue:null, projects:['disaster-dx'], reportUrl:'https://note.com/codefortokushima/n/n62a7fd949679' },
-  { id:'dx-vol4', image:'assets/photos/dx-vol4.webp', year:2025, date:'2025-12-16', title:'被災者支援DXセミナー vol.4 行政とCivic-tech──防災DXとその役割', themes:['被災者支援','防災','シビックテック'], summary:'北海道胆振東部地震、能登半島地震の事例から、技術だけでは越えられない現実と、平時からの関係性が持つ力を整理しました。', venue:'徳島大学 常三島キャンパス', projects:['disaster-dx'], reportUrl:'https://note.com/codefortokushima/n/n103717a07204' },
-  { id:'dx-vol5', image:'assets/photos/dx-vol5.webp', year:2026, date:'2026-03-07', title:'ぼうさいパッカーンの日（被災者支援DXセミナー vol.5）', themes:['被災者支援','防災'], summary:'被災者支援DXセミナー vol.5。', venue:'道の駅いたの', projects:['disaster-dx','bousai-packan'] },
-  { id:'mokumoku', year:2026, date:'2026-11-08', endDate:'2026-11-15', dateText:'2026.11.08 / 11.15', dateLong:'2026年11月8日（日）・11月15日（日）', title:'UDC徳島拠点 相談会＆もくもく会', themes:['UDC'], summary:'アーバンデータチャレンジ2026の作品概要エントリー締切（11月15日）に向けて、早朝もくもく会＆相談会を開催。アイデアの整理、作品概要の作成、開発、エントリーに向けた相談など、それぞれの進捗に合わせて自由に作業できる場です。', venue:null, image:'assets/photos/mokumoku.jpg', projects:['udc-tokushima'], applyUrl:'#apply', time:'7:00〜12:00',
-    schedule:[['7:00','集合・オリエンテーション'],['7:15','もくもく作業・個別相談'],['9:00','進捗共有・アイデア交換'],['9:30','もくもく作業・エントリー支援'],['11:30','成果共有・今後の進め方確認'],['12:00','解散']],
-    notes:['UDCのアイデアソン・ハッカソンに参加できなかった方も参加可能です。新規エントリーや既存チームへの参加も歓迎。地域FMラジオ出演予定。','11月8日（日）、11月15日（日）の2回開催予定'] },
-  { id:'udc26-kickoff', image:'assets/photos/note-a.webp', year:2026, date:'2026-10-10', title:'UDC徳島2026 キックオフ', themes:['UDC'], summary:'UDC徳島2026のキックオフ。', venue:null, projects:['udc-tokushima'], verify2026:true },
-  { id:'kamiyama', image:'assets/photos/udc26-online.webp', year:2026, date:'2026-11-01', title:'神山アイデアソン・ハッカソン', themes:['UDC'], summary:'UDC徳島2026の活動として神山町で開催するアイデアソン・ハッカソン。', venue:'神山コンプレックス（2026.11.1 10:00〜17:00）', projects:['udc-tokushima'], applyUrl:'#apply', verify2026:true },
-];
-
-const PROJECTS = [
-  { id:'bousai-packan', image:'assets/photos/hero-postits.webp', name:'ぼうさいパッカーン', color:'purple', period:'2024 –', tagline:'UDC2024 銀賞｜ここパカ診断 β版', statusShort:'ここパカ診断 β版公開中',
-    lead:'災害関連死を減らす仕組みを、徳島から。徳島大学・上月康則先生の研究成果をもとに、学生、エンジニア、Code for Tokushimaなどが協働して開発した防災支援アプリです。',
-    journey:[
-      { when:'2024', what:'UDC2024徳島で開発', note:'アイデアソン、11月24日のDay3ハッカソン', y:2024 },
-      { when:'2025.03', what:'UDC2024 銀賞受賞', note:'Code for Tokushimaとして参加', y:2025 },
-      { when:'2025.05.23', what:'被災者支援DXセミナーを開始', note:'受賞をきっかけに、上月先生とチームパッカーンで連続セミナーへ', y:2025 },
-      { when:'2026.03.17', what:'ここパカ診断 β版 公開', note:'4つの機能で、一人ひとりのリスクを事前に可視化', y:2026 },
-    ],
-    sections:{ 課題:'災害が起きた後の生活に着目し、災害関連死を減らすこと。', '参加者・協力者':'徳島大学・上月康則先生（研究成果）、学生、エンジニア、Code for Tokushima など。', 実施内容:'一人ひとりのリスクを事前に可視化して、必要な備えや行動につなげる防災支援アプリを開発。', 成果:'2025年3月、UDC2024で銀賞を受賞。2026年3月17日、ここパカ診断 β版を公開。', 現在の状況:'ここパカ診断はβ版です。正式運用や行政への導入が完了しているものではありません。' },
-    featureTitle:'ここパカ診断 β版｜4つの機能', featureNote:'2026年3月17日 公開',
-    features:[
-      { no:'01', title:'防災力をはかる', text:'生活状況に応じた災害リスクを診断する。' },
-      { no:'02', title:'いますぐ防災（防災筋トレ）', text:'日常生活の中で実践できる防災行動を3段階で提案する。' },
-      { no:'03', title:'避難場所を知る', text:'生活圏内の避難場所を確認する。' },
-      { no:'04', title:'誰かの物語をたどる', text:'災害時の判断や行動をストーリー形式で疑似体験する。' },
-    ],
-    process:['研究成果','地域課題の共有','市民・学生・エンジニアによる開発','β版の公開','利用者や現場との対話','改善・社会実装へ'], processDone:4,
-    processNote:'シビックテックは、アイデアを出すだけでは終わらない。研究と地域の力をつなぎ、実際に使える仕組みをつくる。',
-    events:['udc24-ideathon','udc24-day2','udc24-day3','dx-vol1','dx-vol5'], notes:[{ title:'被災者支援DXセミナー vol.1 レポート｜災害関連死を事前に見える化', url:'https://note.com/codefortokushima/n/n53e58c227658' }],
-    links:[{ label:'ここパカ診断（β版）を使ってみる', url:'https://kokopaka.bousai.live/login' },{ label:'ぼうさいパッカーン（UDC2024 プロトタイプ）', url:'https://motohasystem.github.io/adc2024_bousai_packaaaaarn/' },{ label:'被災者支援DXプロジェクト 公式ページ', url:'https://bosaidx.hp.peraichi.com/' }] },
-  { id:'udc-tokushima', image:'assets/photos/kamiyama.webp', name:'UDC徳島 拠点運営', color:'blue', period:'2024 – 2026', tagline:'アーバンデータチャレンジ', statusShort:'UDC徳島2026 進行中',
-    lead:'アーバンデータチャレンジの徳島拠点として、2024年から毎年インプット、アイデアソン、ハッカソンの場をつくっています。',
-    journey:[
-      { when:'2024', what:'UDC2024徳島拠点の活動開始', note:'インプットセッション、アイデアソン、ハッカソン', y:2024 },
-      { when:'2025', what:'UDC2025徳島キックオフ', note:'Code for Tokushimaとして継続', y:2025 },
-      { when:'2026', what:'UDC徳島2026', note:'一般社団法人スマートトクシマとして10月10日キックオフ', y:2026 },
-    ],
-    sections:{ 課題:null, '参加者・協力者':null, 実施内容:'UDC徳島拠点としてインプットセッション、アイデアソン、ハッカソンを開催。2026年は神山でのアイデアソン・ハッカソンを予定。', 成果:'UDC2024で「ぼうさいパッカーン」が銀賞を受賞。', 現在の状況:'UDC徳島2026を実施中（2026年10月10日キックオフ）。' },
-    events:['udc24-ideathon','udc24-day3','udc25-kickoff','udc26-kickoff','kamiyama'], notes:[] },
-  { id:'disaster-dx', image:'assets/photos/bosai1.webp', name:'被災者支援DXセミナー', color:'cyan', period:'2025 –', tagline:'徳島大学 上月先生とチームパッカーン', statusShort:'連続セミナー vol.5まで開催',
-    lead:'災害関連死を減らす「仕組み」を、つくる。災害のあとに起きる“見えないリスク”をテクノロジーと地域の力で可視化し、行動につなげる連続セミナーです。UDC2024での「ぼうさいパッカーン」銀賞受賞をきっかけに、2025年5月から開催しています。ここパカ診断（ぼうさいパッカーン）の開発・実装と連動しています。',
-    journey:[
-      { when:'2025.03', what:'UDC2024 銀賞「ぼうさいパッカーン」', note:'この受賞をきっかけに、セミナーの開催へ', y:2025 },
-      { when:'2025.05.23', what:'セミナー vol.1', note:'徳島大学｜70人を超える参加者', y:2025 },
-      { when:'2025.08–12', what:'セミナー vol.2〜vol.4', note:'みまもるくん／赤十字の実践／行政とCivic-tech', y:2025 },
-      { when:'2026.03.07', what:'ぼうさいパッカーンの日（vol.5）', note:'道の駅いたの', y:2026 },
-    ],
-    sections:{ 課題:'誰に、なぜ、支援が届いていないのか。災害のあとに起きる“見えないリスク”を可視化し、災害関連死を減らすこと。', '参加者・協力者':'コーディネーター：上月康則先生（徳島大学 環境防災研究センター）。チームパッカーン。行政・医療・福祉・NPO・開発者。', 実施内容:'オンライン・オフラインを横断する連続セミナー。研究と現場実装をつなぎ、実際の運用課題をもとに議論する実践型セッション。', 成果:'2025年5月から2026年3月までに5回開催。議論は、ここパカ診断によるリスク可視化と接続しています。', 現在の状況:'連続セミナーとして継続。災害関連死を防ぐ「徳島モデル」の社会実装を目指しています。' },
-    featureTitle:'セミナーの特徴', featureNote:'被災者支援DXセミナー',
-    features:[
-      { no:'01', title:'現場で使える「仕組み」をつくる', text:'最新の研究と現場実装をつなぎ、災害関連死を防ぐための具体的な仕組みを共有・検討します。' },
-      { no:'02', title:'現場と研究が交差する実践型セッション', text:'行政・医療・福祉・NPO・開発者が集まり、実際の運用課題をもとに「どう動くか」を議論します。' },
-      { no:'03', title:'どこからでも参加可能！「連続セミナー形式」', text:'オンライン・オフラインを横断しながら、現場の課題と実践を持ち寄り、改善を積み重ねていきます。' },
-      { no:'04', title:'「支援が届かない」を、見過ごさない', text:'誰に、なぜ、支援が届いていないのか。その“見えない困りごと”を、対話の中で可視化します。' },
-    ],
-    events:['noto','dx-vol1','dx-vol2','dx-vol3','dx-vol4','dx-vol5'],
-    notes:[
-      { title:'vol.1 災害関連死を事前に見える化', url:'https://note.com/codefortokushima/n/n53e58c227658' },
-      { title:'vol.2 誰が、どんな支援が必要か？（みまもるくん）', url:'https://note.com/codefortokushima/n/n4ff44b226c0a' },
-      { title:'vol.3 TKB48と赤十字の救援技術から学ぶ「避難生活の文化化」', url:'https://note.com/codefortokushima/n/n62a7fd949679' },
-      { title:'vol.4 行政とCivic Tech ― 防災DXとその役割', url:'https://note.com/codefortokushima/n/n103717a07204' },
-    ],
-    links:[{ label:'被災者支援DXプロジェクト 公式ページ', url:'https://bosaidx.hp.peraichi.com/' },{ label:'ここパカ診断（β版）', url:'https://kokopaka.bousai.live/login' }] },
-];
-
-const TIMELINE = {
-  2024: { headline:'UDC徳島拠点を立ち上げ、データで地域課題に取り組む場をつくった年',
-    challenge:'UDC2024徳島拠点として活動を開始。8月7日のインプットセッションから、アイデアソン、11月24日のDay3ハッカソンまでを開催しました。',
-    born:'防災アプリなどのプロトタイプ。そのひとつが「ぼうさいパッカーン」です。', projects:['bousai-packan'],
-    next:'2025年3月、「ぼうさいパッカーン」がUDC2024で銀賞を受賞。' },
-  2025: { headline:'受賞と現地での学びから、防災・被災者支援へ活動を広げた年',
-    challenge:'能登半島被災地の視察、CIVIC TECH FORUM関連の活動・発信、OpenStreetMap勉強会。5月からは徳島大学・上月先生とチームパッカーンによる被災者支援DXセミナーを始め、12月までに4回開催しました。',
-    born:'UDC2024銀賞「ぼうさいパッカーン」。被災者支援DXプロジェクトの連続セミナー。', projects:['bousai-packan','disaster-dx'],
-    next:'UDC2025徳島をキックオフ。2026年9月10日、一般社団法人スマートトクシマを設立。' },
-  2026: { headline:'「つくる」から「地域に残す」へ。シビックテックをやりなおす年',
-    challenge:'3月7日「ぼうさいパッカーンの日」（セミナー vol.5）を道の駅いたので開催し、3月17日に「ここパカ診断」β版を公開。9月10日に一般社団法人スマートトクシマを設立し、UDC徳島2026を10月10日にキックオフ。10月23日には徳島県庁で意見交換を行いました。',
-    born:'一般社団法人スマートトクシマ。ここパカ診断 β版。UDC徳島2026の活動。', projects:['bousai-packan','disaster-dx','udc-tokushima'],
-    next:'11月1日、神山アイデアソン・ハッカソン。徳島24市町にゼロテック人材を置き、全国のシビックテックとリソースを貸し借りする構想を描いています（構想段階・未確定）。' },
-};
-const TEAM_PHOTOS = [ { src:'m1.jpg', pos:'50% 18%', size:'150%' }, { src:'m2.jpg', pos:'50% 30%', size:'cover' }, { src:'m3.jpg', pos:'42% 30%', size:'260%' }, { src:'m4.jpg', pos:'50% 50%', size:'cover' } ];
-const PHOTOS = { '清瀬由香':{ src:'kiyose.jpg', pos:'50% 8%', size:'150%' } };
-const BIOS = { '清瀬由香':'構造を編集する人。ゼロテック。' };
-const TEAM = [['清瀬由香','代表理事'],['河野聡','理事'],['増田隆','理事'],['大石真紀','監事'],['野原直一','メンバー'],['坂東勇気','メンバー'],['本橋大輔','メンバー'],['辰濱健一','メンバー'],['曽根直人','メンバー'],['濱上隆道','メンバー'],['堀井先生','顧問']].map(([name, role], i) => ({ id:'member-'+(i+1), name, role, affiliation:'', bio: BIOS[name] || null, photo: PHOTOS[name] || null }));
-const PARTNERS = [ { id:'kozuki', name:'上月 康則 先生', affiliation:'徳島大学 環境防災研究センター 副センター長', bio:'徳島被災者支援プラットフォーム理事長、四国防災八十八話マップ制作G代表。防災研究と地域支援を結びつけ、行政・医療・福祉・市民をつなぐハブとして活動。被災者支援DXセミナーのコーディネーター。ぼうさいパッカーンは上月先生の研究成果をもとに開発されました。', projects:['bousai-packan','disaster-dx'] } ];
-const MILESTONES = [
-  { year:2025, date:'2025-03', title:'UDC2024 銀賞受賞「ぼうさいパッカーン」', project:'bousai-packan' },
-  { year:2026, date:'2026-03-17', title:'ぼうさいパッカーン「ここパカ診断」β版 公開', project:'bousai-packan' },
-  { year:2026, date:'2026-09-10', title:'一般社団法人スマートトクシマ設立' },
-  { year:2026, date:'2026-10-23', title:'徳島県庁での意見交換' },
-];
+// コンテンツは data/site.json から読み込む（GitHub Issue運用）
+let EVENTS = [], PROJECTS = [], TIMELINE = {}, TEAM = [], PARTNERS = [], MILESTONES = [];
+const loadSiteData = () => fetch('data/site.json', { cache:'no-store' }).then(r => r.json()).then(d => {
+  EVENTS = d.events || []; PROJECTS = d.projects || []; TIMELINE = d.timeline || {};
+  TEAM = d.members || []; PARTNERS = d.partners || []; MILESTONES = d.milestones || [];
+});
 
 class Component extends DCLogic {
   state = { page:'home', id:null, year:'all', theme:'all' };
 
   componentDidMount() {
+    loadSiteData().then(() => { this.setState({ dataReady:true }); }).catch(err => console.warn('site.json load failed', err));
     const h = decodeURIComponent(location.hash.slice(1));
     const [page, id] = h.split('/');
     if (['home','events','event','activities','projects','project','members'].includes(page)) this.setState({ page, id: id || null });
