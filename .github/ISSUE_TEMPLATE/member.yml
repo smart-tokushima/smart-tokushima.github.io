@@ -1,0 +1,23 @@
+name: メンバー情報の登録・更新
+description: メンバー紹介の名前・役職・一言・写真の更新に使います
+title: "[メンバー] "
+labels: ["メンバー", "確認待ち"]
+body:
+  - type: input
+    id: name
+    attributes: { label: 氏名 }
+    validations: { required: true }
+  - type: dropdown
+    id: role
+    attributes:
+      label: 役職
+      options: [代表理事, 理事, 監事, メンバー, 顧問]
+  - type: input
+    id: affiliation
+    attributes: { label: 所属 }
+  - type: textarea
+    id: bio
+    attributes: { label: 何をする人, placeholder: "構造を編集する人。ゼロテック。" }
+  - type: textarea
+    id: photo
+    attributes: { label: 顔写真, description: "顔が中央に来る写真。本人の掲載同意を得たもの" }
