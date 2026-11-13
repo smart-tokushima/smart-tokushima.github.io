@@ -97,7 +97,7 @@ button{font-family:inherit}
       <span style="font-weight:900;font-size:14px;letter-spacing:.14em;color:#6a2fd0">CASE｜協働から生まれた取り組み</span>
       <h2 style="font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:clamp(30px,4vw,44px);margin:0">ぼうさいパッカーン</h2>
       <p style="margin:0;font-weight:900;font-size:18px">災害関連死を減らす仕組みを、徳島から。</p>
-      <p style="margin:0;font-size:15px;line-height:1.85;color:#3d4560">徳島大学・上月康則先生の研究成果をもとに、学生、エンジニア、Code for Tokushimaなどが協働して開発した防災支援アプリです。</p>
+      <p style="margin:0;font-size:15px;line-height:1.85;color:#3d4560">徳島大学の研究成果をもとに、学生、エンジニア、Code for Tokushimaなどが協働して開発した防災支援アプリです。</p>
       <span style="justify-self:start;margin-top:6px;padding:12px 22px;border-radius:999px;background:#8b4cf7;color:#fff;font-weight:700">プロジェクトを見る →</span>
     </div>
     <div style="min-height:280px;background:#e4d6fd url(assets/photos/hero-postits.webp) center 35%/cover no-repeat" role="img" aria-label="ぼうさいパッカーン ワークショップの付箋"></div>
@@ -567,6 +567,7 @@ button{font-family:inherit}
     </div>
   </section>
 
+  <sc-if value="{{ hasPartners }}" hint-placeholder-val="{{ false }}">
   <section style="display:grid;gap:22px;margin-bottom:72px">
     <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap">
       <h2 style="font-family:'Zen Maru Gothic',sans-serif;font-weight:900;font-size:28px;margin:0">協力者</h2>
@@ -588,6 +589,7 @@ button{font-family:inherit}
       </sc-for>
     </div>
   </section>
+  </sc-if>
 
   <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:32px;padding:40px;border-radius:36px;background:#e6eeff">
     <div style="display:grid;gap:12px;align-content:start">
@@ -780,7 +782,7 @@ class Component extends DCLogic {
       isEventsList: s.page === 'events', isEventDetail: s.page === 'event', isActivities: s.page === 'activities',
       isProjectsList: s.page === 'projects', isProjectDetail: s.page === 'project', isMembers: s.page === 'members',
       team: TEAM.map((m, i) => { const col = C[['blue','cyan','purple'][i % 3]]; return { ...m, ink: col.ink, tint: col.tint, bg: m.photo ? 'url(assets/members/' + m.photo.src + ')' : 'none', pos: m.photo ? m.photo.pos : 'center', size: m.photo ? m.photo.size : 'cover', noPhoto: !m.photo, bio: m.bio || 'プロフィールは確認のうえ掲載します。', bioColor: m.bio ? '#3d4560' : '#8a91a8', flag: flags }; }),
-      partners: PARTNERS.map(m => ({ ...m, projects: m.projects.map(id => this.proj(PROJECTS.find(p => p.id === id))) })),
+      hasPartners: PARTNERS.length > 0, partners: PARTNERS.map(m => ({ ...m, projects: m.projects.map(id => this.proj(PROJECTS.find(p => p.id === id))) })),
       yearTabs, themeChips, refDate: ref.replace(/-/g, '.'),
       upcoming, hasUpcoming: upcoming.length > 0, noUpcoming: upcoming.length === 0,
       pastGroups, noPast: pastGroups.length === 0,
