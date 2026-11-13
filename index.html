@@ -672,7 +672,7 @@ class Component extends DCLogic {
     const org = e.tbd ? '確認中' : this.org(e.date, e.year);
     return {
       ...e, dateLabel: e.tbd ? '日程調整中' : e.dateText || this.fmt(e.date, e.year), org, hasImage: !!e.image, noImage: !e.image, bg: e.image ? 'url(' + e.image + ')' : 'none', orgShort: org === '一般社団法人スマートトクシマ' ? 'スマートトクシマ' : org === '確認中' ? '主催確認中' : org,
-      themes: e.themes.map(t => ({ label:t, bg:C[THEMES[t]].tint, fg:C[THEMES[t]].ink })),
+      themes: (e.themes || []).map(t => { const c = C[THEMES[t] || 'blue']; return { label:t, bg:c.tint, fg:c.ink }; }),
       isUpcoming: upcoming, isPast: !upcoming, statusLabel: upcoming ? '開催予定' : '開催終了', statusColor: upcoming ? '#0e8fab' : '#5a6178',
       reportLabel: e.reportUrl ? 'レポート →' : '詳細 →', reportUrl: e.reportUrl || NOTE, hasReport: !!e.reportUrl, applyUrl: e.applyUrl || '#apply', pageUrl: e.pageUrl || '#', hasPage: !!e.pageUrl,
       open: () => this.go('event', e.id),
@@ -710,8 +710,9 @@ class Component extends DCLogic {
     }).filter(g => g.count);
 
     let ev = null;
-    if (s.page === 'event') {
-      const raw = EVENTS.find(e => e.id === s.id) || EVENTS[0];
+    const evRaw = s.page === 'event' ? (EVENTS.find(e => e.id === s.id) || EVENTS[0]) : null;
+    if (evRaw) {
+      const raw = { themes: [], projects: [], ...evRaw };
       const e = this.ev(raw, ref);
       ev = { ...e,
         meta: [
@@ -720,8 +721,8 @@ class Component extends DCLogic {
           { k:'主催', v: raw.tbd ? '確認中' : e.org, flag: flags && !!raw.tbd },
           { k:'テーマ', v: raw.themes.join('・'), flag:false },
         ],
-        projects: raw.projects.map(id => this.proj(PROJECTS.find(p => p.id === id))),
-        hasProjects: raw.projects.length > 0,
+        projects: raw.projects.map(id => PROJECTS.find(p => p.id === id)).filter(Boolean).map(p => this.proj(p)),
+        hasProjects: raw.projects.some(id => PROJECTS.some(p => p.id === id)),
         openYear: () => this.go('activities', null, 'y' + raw.year),
         hasSchedule: !!raw.schedule, schedule: (raw.schedule || []).map(([t, l]) => ({ t, l })),
         hasNotes: !!raw.notes, notes: raw.notes || [],
@@ -739,7 +740,7 @@ class Component extends DCLogic {
       const ph = ({"2024":["udc24-ideathon.webp","activities-2024.jpeg"],"2025":["note-b.webp","bosai.webp"],"2026":["udc26-room.jpg","note-a.webp"]})[y] || [];
       return { ...t, year: y, anchor: 'y' + y, p1bg: ph[0] ? 'url(assets/photos/' + ph[0] + ')' : 'none', p2bg: ph[1] ? 'url(assets/photos/' + ph[1] + ')' : 'none', noP1: !ph[0], noP2: !ph[1], color: col.c, ink: col.ink, tint: col.tint,
         org: y === 2026 ? 'Code for Tokushima → 一般社団法人スマートトクシマ（9/10〜）' : 'Code for Tokushima',
-        projects: t.projects.map(id => this.proj(PROJECTS.find(p => p.id === id))), items };
+        projects: (t.projects || []).map(id => PROJECTS.find(p => p.id === id)).filter(Boolean).map(p => this.proj(p)), items };
     });
 
     const projs = PROJECTS.map(p => this.proj(p));
@@ -782,7 +783,7 @@ class Component extends DCLogic {
       isEventsList: s.page === 'events', isEventDetail: s.page === 'event', isActivities: s.page === 'activities',
       isProjectsList: s.page === 'projects', isProjectDetail: s.page === 'project', isMembers: s.page === 'members',
       team: TEAM.map((m, i) => { const col = C[['blue','cyan','purple'][i % 3]]; return { ...m, ink: col.ink, tint: col.tint, bg: m.photo ? 'url(assets/members/' + m.photo.src + ')' : 'none', pos: m.photo ? m.photo.pos : 'center', size: m.photo ? m.photo.size : 'cover', noPhoto: !m.photo, bio: m.bio || 'プロフィールは確認のうえ掲載します。', bioColor: m.bio ? '#3d4560' : '#8a91a8', flag: flags }; }),
-      hasPartners: PARTNERS.length > 0, partners: PARTNERS.map(m => ({ ...m, projects: m.projects.map(id => this.proj(PROJECTS.find(p => p.id === id))) })),
+      hasPartners: PARTNERS.length > 0, partners: PARTNERS.map(m => ({ ...m, projects: (m.projects || []).map(id => PROJECTS.find(p => p.id === id)).filter(Boolean).map(p => this.proj(p)) })),
       yearTabs, themeChips, refDate: ref.replace(/-/g, '.'),
       upcoming, hasUpcoming: upcoming.length > 0, noUpcoming: upcoming.length === 0,
       pastGroups, noPast: pastGroups.length === 0,
