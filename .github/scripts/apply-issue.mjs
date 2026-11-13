@@ -10,6 +10,7 @@ const issue = ev.issue;
 const labels = issue.labels.map(l => l.name);
 const site = JSON.parse(fs.readFileSync(DATA, 'utf8'));
 const WD = '日月火水木金土';
+const warnings = [];
 
 // Issueフォームの本文を { 見出し: 値 } に分解
 function parseForm(body) {
@@ -34,8 +35,11 @@ async function saveImage(text, dir, base) {
   const m = (text || '').match(/!\[[^\]]*\]\((https?:[^)\s]+)\)|<img[^>]+src="(https?:[^"]+)"/);
   if (!m) return null;
   const url = m[1] || m[2];
-  const res = await fetch(url, { headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` } });
-  if (!res.ok) throw new Error(`画像の取得に失敗しました (${res.status})`);
+  let res = null;
+  for (const headers of [{ Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }, { Authorization: `token ${process.env.GITHUB_TOKEN}` }, {}]) {
+    try { const r = await fetch(url, { headers, redirect: 'follow' }); if (r.ok) { res = r; break; } } catch {}
+  }
+  if (!res) { warnings.push('写真を自動で取り込めませんでした。assets/photos/ にアップロードして、data/site.json の image に指定してください。'); return null; }
   const type = res.headers.get('content-type') || '';
   const ext = type.includes('png') ? 'png' : type.includes('webp') ? 'webp' : 'jpg';
   const file = `${base}.${ext}`;
@@ -128,5 +132,5 @@ else throw new Error('種別ラベル（イベント／プロジェクト／メ�
 
 site.updated = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(DATA, JSON.stringify(site, null, 2) + '\n');
-fs.writeFileSync(process.env.GITHUB_OUTPUT, `summary=${done}\n`, { flag: 'a' });
+fs.writeFileSync(process.env.GITHUB_OUTPUT, `summary=${done}\nwarnings=${warnings.join(' ')}\n`, { flag: 'a' });
 console.log('反映しました:', done);

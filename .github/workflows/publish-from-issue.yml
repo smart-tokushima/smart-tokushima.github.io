@@ -35,11 +35,13 @@ jobs:
           git push
       - name: 完了コメント
         uses: actions/github-script@v7
+        env:
+          WARN: ${{ steps.apply.outputs.warnings }}
         with:
           script: |
             const url = `https://${context.repo.owner}.github.io/${context.repo.repo}/`;
             await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number,
-              body: `${{ steps.apply.outputs.summary }} をサイトに反映しました。数分後に表示されます。\n${url}` });
+              body: `${{ steps.apply.outputs.summary }} をサイトに反映しました。数分後に表示されます。\n${url}` + (process.env.WARN ? `\n\n⚠️ ${process.env.WARN}` : '') });
             await github.rest.issues.removeLabel({ ...context.repo, issue_number: context.issue.number, name: '確認待ち' }).catch(() => {});
             await github.rest.issues.update({ ...context.repo, issue_number: context.issue.number, state: 'closed' });
       - name: 失敗コメント
