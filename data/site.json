@@ -1,7 +1,34 @@
 {
   "_about": "スマートトクシマ公式サイトのコンテンツデータ。GitHub Issueから更新する。",
-  "updated": "2026-11-09",
+  "updated": "2026-11-13",
   "events": [
+    {
+      "id": "ctf",
+      "image": "assets/photos/ctf2025.jpeg",
+      "year": 2025,
+      "date": null,
+      "title": "CIVIC TECH FORUM 関連の活動・発信",
+      "themes": [
+        "シビックテック"
+      ],
+      "summary": "CIVIC TECH FORUMに関連した活動と発信。",
+      "venue": null,
+      "projects": []
+    },
+    {
+      "id": "osm",
+      "image": "assets/photos/osm.webp",
+      "reportUrl": "https://note.com/codefortokushima/n/n6958b5222fb7",
+      "year": 2025,
+      "date": null,
+      "title": "OpenStreetMap勉強会",
+      "themes": [
+        "地図・OSM"
+      ],
+      "summary": "OpenStreetMapの勉強会。",
+      "venue": "徳島大学 常三島キャンパス",
+      "projects": []
+    },
     {
       "id": "udc24-ideathon",
       "image": "assets/photos/udc24-ideathon.webp",
@@ -72,50 +99,6 @@
       ]
     },
     {
-      "id": "ctf",
-      "image": "assets/photos/ctf2025.jpeg",
-      "year": 2025,
-      "date": null,
-      "title": "CIVIC TECH FORUM 関連の活動・発信",
-      "themes": [
-        "シビックテック"
-      ],
-      "summary": "CIVIC TECH FORUMに関連した活動と発信。",
-      "venue": null,
-      "projects": []
-    },
-    {
-      "id": "osm",
-      "image": "assets/photos/osm.webp",
-      "reportUrl": "https://note.com/codefortokushima/n/n6958b5222fb7",
-      "year": 2025,
-      "date": null,
-      "title": "OpenStreetMap勉強会",
-      "themes": [
-        "地図・OSM"
-      ],
-      "summary": "OpenStreetMapの勉強会。",
-      "venue": "徳島大学 常三島キャンパス",
-      "projects": []
-    },
-    {
-      "id": "udc25-kickoff",
-      "image": "assets/photos/udc25-kickoff.webp",
-      "reportUrl": "https://note.com/codefortokushima/n/n7010dc6fde6b",
-      "year": 2025,
-      "date": "2025-10-18",
-      "time": "（土）15:00〜17:00",
-      "title": "UDC2025徳島 キックオフ",
-      "themes": [
-        "UDC"
-      ],
-      "summary": "正式オープン前の「とくしまDX推進HUB toku-Noix（とくのわ）」を先行して使う試行イベントとして開催。県庁、大学生、企業、市民、シビックテッカーが参加し、3つのアイデアの“たね”が生まれました。協力：徳島県 企画総務部 情報政策課。",
-      "venue": "とくのわ（DX HUB / toku-Noix）徳島駅クレメントプラザ5階",
-      "projects": [
-        "udc-tokushima"
-      ]
-    },
-    {
       "id": "dx-vol1",
       "image": "assets/photos/dx-vol1.webp",
       "year": 2025,
@@ -168,6 +151,23 @@
       "reportUrl": "https://note.com/codefortokushima/n/n62a7fd949679"
     },
     {
+      "id": "udc25-kickoff",
+      "image": "assets/photos/udc25-kickoff.webp",
+      "reportUrl": "https://note.com/codefortokushima/n/n7010dc6fde6b",
+      "year": 2025,
+      "date": "2025-10-18",
+      "time": "（土）15:00〜17:00",
+      "title": "UDC2025徳島 キックオフ",
+      "themes": [
+        "UDC"
+      ],
+      "summary": "正式オープン前の「とくしまDX推進HUB toku-Noix（とくのわ）」を先行して使う試行イベントとして開催。県庁、大学生、企業、市民、シビックテッカーが参加し、3つのアイデアの“たね”が生まれました。協力：徳島県 企画総務部 情報政策課。",
+      "venue": "とくのわ（DX HUB / toku-Noix）徳島駅クレメントプラザ5階",
+      "projects": [
+        "udc-tokushima"
+      ]
+    },
+    {
       "id": "dx-vol4",
       "image": "assets/photos/dx-vol4.webp",
       "year": 2025,
@@ -201,6 +201,39 @@
         "disaster-dx",
         "bousai-packan"
       ]
+    },
+    {
+      "id": "udc26-kickoff",
+      "image": "assets/photos/note-a.webp",
+      "year": 2026,
+      "date": "2026-10-10",
+      "title": "UDC徳島2026 キックオフ",
+      "themes": [
+        "UDC"
+      ],
+      "summary": "UDC徳島2026のキックオフ。",
+      "venue": null,
+      "projects": [
+        "udc-tokushima"
+      ],
+      "verify2026": true
+    },
+    {
+      "id": "kamiyama",
+      "image": "assets/photos/udc26-online.webp",
+      "year": 2026,
+      "date": "2026-11-01",
+      "title": "神山アイデアソン・ハッカソン",
+      "themes": [
+        "UDC"
+      ],
+      "summary": "UDC徳島2026の活動として神山町で開催するアイデアソン・ハッカソン。",
+      "venue": "神山コンプレックス（2026.11.1 10:00〜17:00）",
+      "projects": [
+        "udc-tokushima"
+      ],
+      "applyUrl": "#apply",
+      "verify2026": true
     },
     {
       "id": "mokumoku",
@@ -253,37 +286,17 @@
       ]
     },
     {
-      "id": "udc26-kickoff",
-      "image": "assets/photos/note-a.webp",
-      "year": 2026,
-      "date": "2026-10-10",
-      "title": "UDC徳島2026 キックオフ",
+      "id": "ev-3",
+      "title": "早朝もくもく",
       "themes": [
         "UDC"
       ],
-      "summary": "UDC徳島2026のキックオフ。",
-      "venue": null,
-      "projects": [
-        "udc-tokushima"
-      ],
-      "verify2026": true
-    },
-    {
-      "id": "kamiyama",
-      "image": "assets/photos/udc26-online.webp",
+      "projects": [],
+      "date": "2026-11-18",
       "year": 2026,
-      "date": "2026-11-01",
-      "title": "神山アイデアソン・ハッカソン",
-      "themes": [
-        "UDC"
-      ],
-      "summary": "UDC徳島2026の活動として神山町で開催するアイデアソン・ハッカソン。",
-      "venue": "神山コンプレックス（2026.11.1 10:00〜17:00）",
-      "projects": [
-        "udc-tokushima"
-      ],
-      "applyUrl": "#apply",
-      "verify2026": true
+      "time": "10:00-11:00",
+      "venue": "オンライン",
+      "summary": "テスト"
     }
   ],
   "projects": [
