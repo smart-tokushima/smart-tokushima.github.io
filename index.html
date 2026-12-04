@@ -560,7 +560,7 @@ button{font-family:inherit}
             <span style="font-weight:900;font-size:20px">{{ m.name }}</span>
             <span style="font-size:13px;color:#5a6178">{{ m.affiliation }}</span>
           </div>
-          <p style="margin:0;font-size:14px;line-height:1.75;color:{{ m.bioColor }}">{{ m.bio }}</p>
+          <p style="margin:0;font-size:14px;line-height:1.75;white-space:pre-line;color:{{ m.bioColor }}">{{ m.bio }}</p>
           <sc-if value="{{ m.flag }}" hint-placeholder-val="{{ true }}"><span style="justify-self:start;font-size:11px;font-weight:700;color:#6a2fd0;background:#f0e8fe;padding:2px 8px;border-radius:999px">要確認</span></sc-if>
         </article>
       </sc-for>
@@ -580,7 +580,7 @@ button{font-family:inherit}
           <div style="display:grid;gap:8px">
             <span style="font-size:13px;font-weight:700;color:#6a2fd0">{{ m.affiliation }}</span>
             <span style="font-weight:900;font-size:22px">{{ m.name }}</span>
-            <p style="margin:0;font-size:14px;line-height:1.75;color:#3d4560">{{ m.bio }}</p>
+            <p style="margin:0;font-size:14px;line-height:1.75;white-space:pre-line;color:#3d4560">{{ m.bio }}</p>
             <sc-for list="{{ m.projects }}" as="p" hint-placeholder-count="1">
               <button onClick="{{ p.open }}" style="justify-self:start;cursor:pointer;border:0;background:#fff;padding:8px 16px;border-radius:999px;color:#6a2fd0;font-weight:700;font-size:14px" style-hover="background:#f7f3ff">{{ p.name }} →</button>
             </sc-for>
