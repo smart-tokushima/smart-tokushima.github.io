@@ -1,6 +1,6 @@
 {
   "_about": "スマートトクシマ公式サイトのコンテンツデータ。GitHub Issueから更新する。",
-  "updated": "2026-11-13",
+  "updated": "2026-12-04",
   "events": [
     {
       "id": "ctf",
@@ -639,22 +639,6 @@
       "role": "メンバー",
       "affiliation": "フリーランス",
       "bio": "エンジニア",
-      "photo": null
-    },
-    {
-      "id": "member-9",
-      "name": "曽根直人",
-      "role": "メンバー",
-      "affiliation": "",
-      "bio": null,
-      "photo": null
-    },
-    {
-      "id": "member-10",
-      "name": "濱上隆道",
-      "role": "メンバー",
-      "affiliation": "",
-      "bio": null,
       "photo": null
     },
     {
