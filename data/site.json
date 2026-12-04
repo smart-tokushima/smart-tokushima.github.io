@@ -591,7 +591,11 @@
       "role": "理事",
       "affiliation": "",
       "bio": "情報セキュリティ、IT活用支援",
-      "photo": null
+      "photo": {
+        "src": "03903efd-ba00-4522-8f42-2b5b4242e745.jpeg",
+        "pos": "50% 20%",
+        "size": "150%"
+      }
     },
     {
       "id": "member-3",
